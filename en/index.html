@@ -90,6 +90,10 @@ button:focus-visible,.bar:focus-visible,.col:focus-visible{outline:3px solid #e0
 :root[data-theme=dark] .g-plut,:root:not([data-theme=light]) .g-plut{color:#1d1714}
 footer{max-width:1240px;margin:28px auto 40px;padding-inline:max(2vw,16px);font-size:14px;color:var(--mute)}
 footer p{margin:0 0 8px;max-width:80ch}
+/* Second horizontal scrollbar above the table, for when the lower one is off screen. Mouse devices only. */
+.topbar{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 50%,transparent) transparent;margin:0 0 4px}
+.topbar:hover{scrollbar-color:var(--mute) transparent}.topbar i{display:block;height:1px}.topbar[hidden]{display:none}
+@media(hover:none){.topbar{display:none}}@media print{.topbar{display:none}}
 .site{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mute)}.site a{color:inherit}.topnav{--edge:color-mix(in srgb,currentColor 45%,transparent);max-width:1240px;margin:0 auto clamp(10px,1.6vw,20px);display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;align-items:center}.topnav .hub{display:inline-flex;align-items:center;gap:.42rem;height:30px;padding:0 .8rem;border:1px solid var(--edge);border-radius:999px;color:inherit;font-size:.84rem;font-weight:600;white-space:nowrap;text-decoration:none}.topnav .hub::before{content:"";width:.72em;height:.72em;flex:none;background:linear-gradient(currentColor,currentColor) 0 0/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 0 100%/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/42% 42% no-repeat}.topnav .lang{display:inline-flex;align-items:center;height:30px;padding:0 .7rem;border:1px solid var(--edge);border-radius:999px;color:inherit;font-size:.88rem;white-space:nowrap;text-decoration:none}.topnav .theme{font:inherit;box-sizing:border-box;width:30px;height:30px;min-width:0;min-height:0;padding:0;font-size:.9rem;line-height:1;border:1px solid var(--edge);border-radius:999px;background:transparent;color:inherit;cursor:pointer}.topnav .hub:hover,.topnav .lang:hover,.topnav .theme:hover{border-color:currentColor}@media(max-width:700px){.topnav{justify-content:flex-start}}
 </style>
 </head>
@@ -112,7 +116,13 @@ footer p{margin:0 0 8px;max-width:80ch}
 <ul class="efind" id="efind"></ul>
 <section id="panel" aria-live="polite"></section>
 <div class="legend" id="legend"></div>
+<div class="topbar" aria-hidden="true" tabindex="-1" hidden><i></i></div>
 <div class="scroll"><div class="grid" id="grid"></div></div>
+<script>(()=>{const s=document.querySelector('.scroll'),t=document.querySelector('.topbar'),i=t.firstChild,
+fit=()=>{t.hidden=s.scrollWidth<=s.clientWidth+1;i.style.width=s.scrollWidth-s.clientWidth+t.clientWidth+'px';t.scrollLeft=s.scrollLeft};
+t.addEventListener('scroll',()=>{if(Math.abs(s.scrollLeft-t.scrollLeft)>1)s.scrollLeft=t.scrollLeft});
+s.addEventListener('scroll',()=>{if(Math.abs(s.scrollLeft-t.scrollLeft)>1)t.scrollLeft=s.scrollLeft});
+new ResizeObserver(fit).observe(s);new MutationObserver(fit).observe(document.getElementById('grid'),{childList:true})})()</script>
 </main>
 
 <footer>
