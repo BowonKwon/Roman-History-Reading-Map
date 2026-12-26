@@ -12,6 +12,7 @@
 <meta property="og:title" content="로마사 읽기 지도 · A Reading Map of Roman History">
 <meta property="og:description" content="A reading map that places the volumes and chapters of Mommsen, Gibbon, Plutarch and ancient sources such as Livy and Tacitus on one timeline, 753 BC to AD 565, following Shiono Nanami's The Story of the Romans.">
 <meta property="og:url" content="https://bowonkwon.github.io/Roman-History-Reading-Map/en/">
+<script>(function(){var q=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("rrm-theme")}catch(e){}s=q||s;if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)})()</script>
 <meta name="description" content="A reading map that divides Roman history from 753 BC to AD 565 into five eras and lines up, period by period, the books and chapters of Shiono, Mommsen, Gibbon, Plutarch, Livy, Polybius, Tacitus, Suetonius, Cassius Dio, Ammianus, Procopius and others.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
@@ -89,11 +90,12 @@ button:focus-visible,.bar:focus-visible,.col:focus-visible{outline:3px solid #e0
 :root[data-theme=dark] .g-plut,:root:not([data-theme=light]) .g-plut{color:#1d1714}
 footer{max-width:1240px;margin:28px auto 40px;padding-inline:max(2vw,16px);font-size:14px;color:var(--mute)}
 footer p{margin:0 0 8px;max-width:80ch}
-.site{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mute)}.site a{color:inherit}.topnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding:12px max(4vw,16px) 0}.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}
+.site{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mute)}.site a{color:inherit}.topnav{--edge:color-mix(in srgb,var(--mute) 38%,transparent);display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding:12px max(4vw,16px)}.topnav .hub{display:inline-flex;align-items:center;gap:.42rem;height:30px;padding:0 .8rem;border:1px solid var(--edge);border-radius:999px;color:var(--ink);font-size:.84rem;font-weight:600;white-space:nowrap;text-decoration:none}.topnav .hub::before{content:"";width:.72em;height:.72em;flex:none;background:linear-gradient(var(--modern),var(--modern)) 0 0/42% 42% no-repeat,linear-gradient(var(--modern),var(--modern)) 100% 0/42% 42% no-repeat,linear-gradient(var(--modern),var(--modern)) 0 100%/42% 42% no-repeat,linear-gradient(var(--modern),var(--modern)) 100% 100%/42% 42% no-repeat}.topnav .hub:hover{border-color:var(--modern);color:var(--modern)}.topnav .lang{display:inline-flex;align-items:center;height:30px;padding:0 .7rem;border:1px solid var(--edge);border-radius:999px;color:var(--mute);font-size:.88rem;white-space:nowrap;text-decoration:none}.topnav .theme{font:inherit;box-sizing:border-box;width:30px;height:30px;min-width:0;min-height:0;padding:0;font-size:.9rem;line-height:1;border:1px solid var(--edge);border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}.topnav .lang:hover,.topnav .theme:hover{color:var(--ink);border-color:var(--mute)}
 </style>
 </head>
 <body>
-<nav class="topnav"><a href="../" onclick="this.href='../'+location.hash" hreflang="ko">한국어</a><a href="https://bowonkwon.github.io/en/">All public materials</a></nav>
+<nav class="topnav"><a class="hub" href="https://bowonkwon.github.io/en/">All public materials</a><button type="button" id="theme" class="theme" aria-label="Light or dark" title="Light or dark">◑</button><a class="lang" href="../" onclick="this.href='../'+location.hash" hreflang="ko" lang="ko">한국어</a></nav>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme");if(!b)return;var c=r.getAttribute("data-theme")||"";function show(){b.textContent=c==="dark"?"\u263e":c==="light"?"\u2600":"\u25d1"}show();b.addEventListener("click",function(){c=c===""?"light":c==="light"?"dark":"";if(c)r.setAttribute("data-theme",c);else r.removeAttribute("data-theme");try{if(c)localStorage.setItem("rrm-theme",c);else localStorage.removeItem("rrm-theme")}catch(e){}show()})})()</script>
 <header class="band"><div class="in">
 <div>
 <h1>A Reading Map of Roman History</h1>
